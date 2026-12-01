@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>WebSocket Client</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        input { padding: 10px; width: 300px; }
+        button { padding: 10px; cursor: pointer; }
+        #messages { margin-top: 20px; border: 1px solid #ccc; padding: 10px; height: 200px; overflow-y: scroll; background: #f9f9f9; }
+    </style>
+</head>
+<body>
+    <h2>Тест WebSocket (Второй протокол)</h2>
+
+    <input type="text" id="msgInput" placeholder="Введите сообщение...">
+    <button onclick="sendMessage()">Отправить</button>
+
+    <div id="messages"></div>
+
+    <script>
+        const ws = new WebSocket("ws://127.0.0.1:8000/ws");
+
+        ws.onopen = function() {
+            document.getElementById("messages").innerHTML += "<p style='color: green;'>[Система]: Подключено к WebSocket!</p>";
+        };
+
+        ws.onmessage = function(event) {
+            document.getElementById("messages").innerHTML += "<p><b>Сервер:</b> " + event.data + "</p>";
+        };
+
+        function sendMessage() {
+            const input = document.getElementById("msgInput");
+            const text = input.value;
+            if (text) {
+                ws.send(text);
+                document.getElementById("messages").innerHTML += "<p style='color: blue;'><b>Вы:</b> " + text + "</p>";
+                input.value = "";
+            }
+        }
+    </script>
+</body>
+</html>
